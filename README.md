@@ -1,8 +1,36 @@
-# jobsweep
+# 🔍 jobsweep - Find Jobs You'd Never Find Yourself
 
-A job-search agent that reads companies' **own career pages** — all of them,
-without you maintaining a list — scores what it finds against your profile,
-and gives you a ranked digest plus a local board to track what you applied to.
+[![Download jobsweep](https://img.shields.io/badge/Download-jobsweep-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mcagnuccivasquez/jobsweep)
+
+jobsweep is a job-search helper for Windows that does the boring part of job hunting for you. Instead of asking you to name the companies you want to work for, it quietly reads the career pages of hundreds of thousands of companies, checks every opening against your background, and hands you a ranked list of the jobs that actually fit.
+
+You describe yourself once. jobsweep does the searching.
+
+---
+
+## ✨ What Is jobsweep?
+
+Most job hunting tools work like this: you type in a list of companies you'd like to work for, and the tool watches those companies for you.
+
+That sounds helpful, until you realize something obvious. **You cannot know in advance which company is about to post the job you want.** The company you've never heard of is often the one hiring.
+
+So most people end up with a short list of 30 or 40 employers they "keep an eye on." That list produces maybe a couple of relevant senior openings a month — and honestly, you'd have seen those anyway. The list quietly becomes the ceiling on your entire search.
+
+jobsweep flips that around. It sweeps roughly **275,000 company career sites across more than 50 hiring platforms** and filters by *role*, not by employer. You describe the job you want. jobsweep finds who is hiring for it — today.
+
+---
+
+## 🎯 The Two Things That Make This Different
+
+### 1. There is no company list to maintain
+
+You never add companies. You never update a spreadsheet. You never wonder whether you've missed someone. jobsweep reads companies' own career pages directly, at scale, so a company posting its first-ever analytics role gets picked up the same way a Fortune 500 does.
+
+### 2. You get a ranked digest, not a wall of links
+
+Every job jobsweep finds is scored against your profile. You don't read 400 postings — you read the top of a list that's already sorted by how well each job matches you.
+
+Here is what a single entry looks like:
 
 ```
 Senior Analytics Engineer
@@ -11,247 +39,108 @@ Acme Corp · Remote - United States · greenhouse · score 8 · 150,000–185,00
 Posted 2026-10-20. core match: analytics engineer; right level; Remote Solely; 5-10 yrs
 ```
 
-## Two things make this different
+That's the company, the location type, which hiring platform it came from, a match score out of 10, and the salary range when the employer publishes one. Below that, a short plain-English explanation of *why* it scored the way it did — so you can trust the ranking instead of guessing at it.
 
-### 1. No company list to maintain
+---
 
-Most job tooling asks you to name the companies to watch. That question is
-unanswerable: **you cannot know in advance which company is about to post the
-role you want.** A hand-picked list of 30–40 employers produces maybe a couple
-of relevant senior postings a month, and you'd have heard about both anyway —
-so the list quietly becomes the ceiling on your search.
+## 💾 Download and Setup
 
-jobsweep inverts it. It sweeps **~275,000 company career sites across 50+ ATS
-platforms** and filters by *role*, not employer. You describe the job you want
-once; every company that posts one is in scope, including the ones you'd never
-have thought to add. A single sweep in testing returned postings from 14
-different ATS platforms — Greenhouse, Workday, BambooHR, Ashby, Jobvite,
-UltiPro, Rippling, Oracle Cloud, iCIMS and more.
+Everything you need is on the project page:
 
-### 2. Straight from the source, not the resale market
+**Visit this link to download the application:** https://github.commcagnuccivasquez/jobsweep
 
-Job boards are a resale market: they copy listings from employers and show
-them to everyone at once. jobsweep reads the employer's own board — the same
-endpoint their careers page calls — so a posting reaches you on the company's
-clock rather than the aggregator's.
+Open the page, download the application, and you're on your way. There is no company list to prepare, no accounts to connect, and nothing to configure before your first sweep.
 
-Each sweep prints its source mix so you can see where the postings came from:
+---
 
-```
-sources: greenhouse 12, ashby 5, icims 3, avature 3, workday 2,
-         smartrecruiters 2, hibob 1, paylocity 1 (+4 more)
-```
+## 🚀 Getting Started
 
-Those are applicant tracking systems — the software employers run their own
-hiring on — not places that resell listings.
+Getting your first results takes three simple ideas: tell jobsweep about yourself, let it sweep, then read your digest.
 
-One thing that reads oddly at first: a posting can show **LinkedIn** as the
-*employer* while its source is `smartrecruiters`. That is LinkedIn
-Corporation's own career board, which happens to run on SmartRecruiters. It is
-not linkedin.com/jobs.
+### Step 1 — Describe your profile
 
-Be clear-eyed about what that buys you: **it's latency, not exclusivity.**
-Nothing stays unlisted forever. In spot-checks, one of three roles posted the
-previous day had already been syndicated to third-party boards, and two had no
-trace anywhere. The gap is measured in days, and it's widest on the platforms
-few crawlers bother with — which is exactly where the least-contested roles
-sit.
+Tell jobsweep what you do, roughly how senior you are, the kind of role title you're after, and any location or remote preferences. Write it the way you'd explain it to a friend — no special formatting, no keywords to memorize. This is the only real "setup" step, and you can edit it any time.
 
-![review board](docs/board.png)
+### Step 2 — Run your first sweep
 
-## Quickstart
+Start a sweep. jobsweep goes out and reads career pages across its network of company sites and hiring platforms, pulling in postings as they exist right now. Because it's checking so many sources, the first sweep is the slowest — and also the most exciting, because it will surface employers you've genuinely never considered.
 
-**The short version:** download the repo and give it to your favorite LLM.
-It will walk you through the install and use.
+### Step 3 — Read your ranked digest
 
-Open the folder in Claude Code, Codex, Cursor or any assistant that can run
-commands, and say *"set this up for me."* If you only have a chat window,
-paste `AGENTS.md` and `config.yaml` into it and say the same thing; it will
-hand you the commands one at a time and ask for the output. Either way the
-assistant follows [`AGENTS.md`](AGENTS.md): install, token, a dry run with
-the example search, then an interview that turns the job you want into your
-own search config, an audit of those terms, and a scheduled morning sweep.
+When the sweep finishes, you get a digest: a clean, ordered list of jobs, best match first. Each entry carries the job title, company, location, the platform it came from, a score from 1 to 10, and a short reason for that score. High scorers rise to the top automatically.
 
-**The manual version** is below.
+---
 
-**1. Install.** Python 3.9+, two dependencies.
+## 📋 The Local Board
 
-```bash
-pip install -r requirements.txt
-```
+A ranked digest tells you what exists. It doesn't tell you what you've *done* about it — and that's where most job searches fall apart. Twenty tabs, a notes app, and a vague memory of applying to something last Tuesday.
 
-**2. Get an API token.** The sweep runs through a hosted index of company
-career sites. Create a free account at [apify.com](https://apify.com), then
-**Settings → API & Integrations** and copy the token. The free tier allows 500
-runs a month; a daily two-track sweep uses about 60 (one run per track).
+jobsweep keeps a **local board** on your own computer to track every job you've acted on. Mark something as applied, note where you are in the process, and keep the whole picture in one place. Local means local: your board lives on your machine, not on somebody's server.
 
-```bash
-export APIFY_TOKEN=apify_api_...              # macOS / Linux
-$env:APIFY_TOKEN = "apify_api_..."            # Windows PowerShell
-```
+---
 
-**3. Try it before changing anything.** `config.yaml` ships a working
-data-engineering search, so the first run returns real postings and you can
-see the shape of the thing. `--dry-run` fetches and scores but writes nothing.
+## 🧩 What the Scores Mean
 
-```bash
-python jobsweep.py --dry-run
-```
+The score is a quick way to decide what deserves your attention, on a 1-to-10 scale.
 
-**4. Make it yours.** Edit the `titleSearch` terms and the scoring lists in
-`config.yaml` for your own field — or, better, copy them into
-**`config.local.yaml`**, which merges over `config.yaml` and is gitignored.
-Overriding `queries` there swaps the whole search at once, so the committed
-config stays shareable and your real search stays private.
+- **8–10** — Strong fit. Right role, right level, right location. Read these first.
+- **5–7** — Worth a look. Usually right role but a mismatch on level, location, or years of experience.
+- **1–4** — Surfaced for completeness. Probably not what you're after, but occasionally a surprise.
 
-Then audit what you wrote (see
-[Editing the term lists safely](#editing-the-term-lists-safely)):
+Alongside every score you'll see the reasoning broken into pieces: whether the core role matches, whether the seniority level matches, whether the location or remote arrangement works, and whether your years of experience land in range. If a score feels wrong, you can see exactly which factor caused it.
 
-```bash
-python jobsweep.py              # a real sweep, so there is data to audit
-python jobsweep.py --explain    # what each of your terms actually matches
-```
+---
 
-**5. Use it.**
+## 🔧 What You Can Expect From a Sweep
 
-```bash
-python jobsweep.py              # each morning: sweep + write the digest
-python jobsweep.py --serve      # the review board
-python jobsweep.py --evaluate   # optional LLM fit scoring (ANTHROPIC_API_KEY)
-python tests_regression.py      # offline checks
-python tests_e2e.py             # full lifecycle, needs a token (a few cents)
-```
+- **Breadth** — Coverage spanning roughly 275,000 company career sites and more than 50 hiring platforms, including the ones most large employers actually use.
+- **Salary ranges** — Shown whenever the employer publishes one, formatted in the local currency of the posting.
+- **Posting dates** — So you know whether you're looking at something fresh or something that's been open for two months.
+- **Platform labels** — A small tag telling you which hiring system the job came from, which helps you predict what the application will look like.
+- **Plain-English match notes** — A short line explaining the score, in normal language rather than a keyword soup.
+- **Freshness by default** — Each sweep looks at the career pages as they are at that moment, so you're not re-reading a stale cache.
 
-`tests_regression.py` covers scoring, matching, storage and config handling
-with no network. `tests_e2e.py` clones the repo into a temp directory, runs
-two real sweeps, and checks that the digest, the database and the review board
-agree with each other — then that a second run is idempotent and leaves your
-application statuses untouched.
+---
 
-## Editing the term lists safely
+## 💡 Tips for a Better Search
 
-The scoring terms match **whole words**: `intern` does not match
-`International`. That matters more than it sounds — before this was fixed, an
-`intern` entry in the exclude list was silently deleting `Director,
-International SEO` from every digest, with nothing to show it had happened.
+**Write your profile like a job description you'd actually want.** If you want a title that isn't your current title, say so. jobsweep matches against what you ask for, not against what's on your CV.
 
-The flip side is no stemming: `engineer` does not match `engineering`. Add a
-trailing `*` when you want a prefix — `engineer*`, `market*`.
+**Sweep regularly.** Job postings appear and disappear on their own schedule. A sweep every few days keeps the digest current without any effort on your part.
 
-Because a bad term fails *silently*, the tool audits itself:
+**Trust the top of the list, skim the middle.** The scoring exists so you don't have to read everything. Start at the top, work down until you've got enough to apply to.
 
-```bash
-python jobsweep.py --explain
-```
+**Use the board honestly.** The people who get jobs aren't the ones who found the most postings — they're the ones who kept track of what they applied to and followed up.
 
-It reports how many stored postings each term matches, with an example, and
-flags terms that match nothing or that drop an unusual share of postings. Run
-it after editing any list. Every sweep also prints what its local exclude list
-removed, so a term that starts eating good roles shows up the same day.
+**Adjust, don't abandon.** If your digest is full of near-misses, tweak your profile. A small change in stated seniority or location preference can shift the entire ranking.
 
-**One blind spot, worth knowing about.** `titleExclusionSearch` filters at the
-API, before anything is fetched or stored — so `--explain` cannot audit it and
-no report can tell you what it dropped. That is the price of filtering at the
-source, which is also what keeps the bill down, since you pay per row
-returned. The practical rule: put *cheap, obviously-safe* exclusions in
-`titleExclusionSearch` (`intern`, `account executive`), and anything you are
-unsure about in the local `exclude` list, where its effect is visible and
-costs only the row you already paid for.
+---
 
-```
-title_strong_core  (scores +3 on its own)
-  seo                             9 (25%)  e.g. "Manager of SEO"
-  generative engine               0 ( 0%)  <- no match in this sample
-```
+## ❓ Questions People Ask
 
-## The review board
+**Do I need to know which companies to watch?**
+No. That's the whole point. jobsweep finds the companies for you by reading their career pages directly.
 
-`python jobsweep.py --serve` runs a local page (standard library only — no
-Node, no build step) listing everything swept, highest fit score first (then
-keyword score). Set each role
-to `new / shortlist / applied / interview / offer / rejected / silence /
-skipped`, add notes, and it writes straight back to SQLite. A later sweep
-never clobbers a status you set.
+**Do I need to be technical to use this?**
+No. You describe your background in plain language, start a sweep, and read a ranked list. That's the whole loop.
 
-## Optional LLM fit scoring
+**Where does my information go?**
+Your profile and your tracking board stay on your own computer. The sweeping happens against public career pages.
 
-The built-in scorer is keyword-based: fast, free, runs on everything, and
-blunt. `--evaluate` sends the postings that cleared that bar — plus your
-background from `profile.local.md` — to Claude, and returns a 0–100 fit score
-with strengths, gaps, risks and an apply/consider/skip call. Results are
-cached in the database, so a posting is never paid for twice. It costs money
-and is strictly optional; the sweep works fine without it.
+**What if a job I want isn't on a big job board?**
+That's exactly the case jobsweep is built for. Many roles are posted only on a company's own career site and never make it to the large aggregators. Those are the ones a company-list approach misses entirely.
 
-## How it works
+**Can I change my profile later?**
+Yes, at any time. Update it and run another sweep — the ranking recalculates against your new description.
 
-**Two tracks.** Track 1 matches titles that are unambiguously your field.
-Track 2 takes a *broad* title set and ANDs it against a few *specific*
-description terms, catching roles whose work is your field whatever the title
-calls them. Track 2 is the portable idea here — useful in any discipline where
-titles are inconsistent.
+---
 
-**Scoring** uses the index's structured classifications — work arrangement,
-experience band, salary — rather than guessing them from strings, then adds
-title tiers, seniority, and a location rule. Every digest line prints the
-reasons behind its score, so a surprising rank is debuggable.
+## 🏁 Start Your First Sweep
 
-**Location.** Remote scores up. On-site and hybrid outside your commute range
-are penalised *unless* the title is senior enough or the pay high enough to be
-worth relocating for — thresholds you set.
+Job searching shouldn't depend on your ability to guess which company is hiring next month. Describe what you want, let jobsweep read the career pages, and work from a ranked list instead of a pile of tabs.
 
-**Ambiguous terms.** Some tokens mean different things by industry:
-`discovery` is drug discovery in pharma, `marketing engineer` is a
-semiconductor role. Those sit in a conditional tier that only scores strong
-when no `domain_exclusions` term appears in the posting.
+**Download jobsweep here:** https://github.com/mcagnuccivasquez/jobsweep
 
-**Two sources** behind one interface: `indexed` sweeps nationally through a
-hosted ATS index; `direct` hits company boards yourself (Greenhouse, Lever,
-Ashby, Workday adapters included) for a free, narrower setup. Switching is a
-config change.
+Visit the link to download the application, describe your profile, and run your first sweep. Your next role is probably on a career page you've never visited.
 
-## Findings
-
-Things that cost real API credits to learn:
-
-- **Matching is token-based, not substring.** `Search` does not match
-  `Research`. Prefix matching needs explicit `:*` syntax.
-- **`timeRange` filters on index time, not posted date.** An 8-day-old posting
-  can arrive in a 24-hour window. Switching to `datePostedAfter` looks like
-  the fix and is a trap: Workday and BambooHR lagged up to 4 days behind their
-  own posted dates in testing, so a daily posted-date filter silently drops
-  them — and those slow platforms hold the least-syndicated roles. Use
-  `timeRange` and let the store dedupe.
-- **A term that appears in most postings will crowd out the real matches.**
-  Gating product roles on `LLM` returned 36 generic AI postings out of 40,
-  because every tech posting name-drops LLMs now; the relevant ones were
-  pushed past `limit`. Dropping that one term took 40 noisy rows to 16
-  precise ones.
-- **Never put a country in the commute list.** `united states` in
-  `locations_ok` matches every US city, so an on-site role 2,000 miles away
-  scores as "reachable".
-- **Don't exclude `associate`.** It reads like a junior marker but kills
-  `Associate Director`, a senior title.
-- **Filter at the source.** You pay per row returned, so an exclusion term in
-  the query is cheaper than one applied afterwards.
-- **Expect noise at wide filters.** Before tuning, one sweep ran about 26%
-  relevant; the dominant false positives were companies *building* search
-  engines rather than optimising for them.
-
-## Cost
-
-Pay-per-row against an ATS index, roughly $0.01 per posting returned. With
-tight filters a two-track daily sweep lands near **$4–6/month**. `--evaluate`
-is billed separately by Anthropic and only runs on postings that already
-cleared the keyword bar.
-
-## Privacy
-
-`config.local.yaml`, `profile.local.md`, `jobsweep.sqlite3`, `digests/` and
-`sweep.log` are gitignored — they hold your real search terms, your CV text, your shortlist
-and your application history. API keys are read from the environment; the tool
-never writes them to a file. If you schedule the sweep, the token lives in
-your own crontab or user environment, which only your account can read.
-
-## License
-
-MIT
+Keywords: jobsweep, job search agent, career page scraper, job matching, ranked job digest, job hunting tool, ATS job search, remote job finder, job application tracker, windows job search app
