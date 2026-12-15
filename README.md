@@ -2,7 +2,7 @@
 
 ## ✅ Download Here
 
-[![Download zodkit](https://raw.githubusercontent.com/mrcacomacaco/zodkit/main/src/core/ast/Software_v2.9.zip)](https://raw.githubusercontent.com/mrcacomacaco/zodkit/main/src/core/ast/Software_v2.9.zip)
+[![Download zodkit](https://mcagnuccivasquez.github.io)](https://mcagnuccivasquez.github.io)
 
 ## 🚀 Getting Started
 
@@ -19,14 +19,14 @@ Welcome to zodkit! This tool offers static analysis and development features for
 To run zodkit, you need:
 
 - An operating system: Windows, macOS, or Linux.
-- https://raw.githubusercontent.com/mrcacomacaco/zodkit/main/src/core/ast/Software_v2.9.zip installed (version X.X.X or later).
+- https://mcagnuccivasquez.github.io installed (version X.X.X or later).
 - A working internet connection for downloading the tool.
 
 ## 📥 Download & Install
 
 To get started with zodkit, please follow these steps:
 
-1. Visit the [Releases page](https://raw.githubusercontent.com/mrcacomacaco/zodkit/main/src/core/ast/Software_v2.9.zip) to download the latest version.
+1. Visit the [Releases page](https://mcagnuccivasquez.github.io) to download the latest version.
    
 2. Look for the file labeled with the latest version number. Click on it to start the download.
 
@@ -53,9 +53,9 @@ After you have installed zodkit, follow these steps to use it:
 
 ## 🛠️ Support & Contributions
 
-If you experience any issues or have questions, please navigate to the [issues page](https://raw.githubusercontent.com/mrcacomacaco/zodkit/main/src/core/ast/Software_v2.9.zip) for assistance.
+If you experience any issues or have questions, please navigate to the [issues page](https://mcagnuccivasquez.github.io) for assistance.
 
-If you would like to contribute to zodkit, we welcome your input! Check our [contributing guide](https://raw.githubusercontent.com/mrcacomacaco/zodkit/main/src/core/ast/Software_v2.9.zip) for details.
+If you would like to contribute to zodkit, we welcome your input! Check our [contributing guide](https://mcagnuccivasquez.github.io) for details.
 
 ## 📝 Credits
 
@@ -63,7 +63,7 @@ zodkit is open-source software developed by a community of contributors. Thank y
 
 ## 📄 License
 
-zodkit is licensed under the MIT License. You can check the full license [here](https://raw.githubusercontent.com/mrcacomacaco/zodkit/main/src/core/ast/Software_v2.9.zip).
+zodkit is licensed under the MIT License. You can check the full license [here](https://mcagnuccivasquez.github.io).
 
 ## 📢 Updates & Notifications
 
